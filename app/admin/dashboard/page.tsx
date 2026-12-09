@@ -113,6 +113,7 @@ const TITLES: Record<string, string> = {
 
 const HOMEPAGE_OPTIONS = [
   { key: 'main', name: 'Main site', note: 'Current DigitGenie homepage' },
+  { key: 'latest', name: 'Latest', note: 'Full-width Innoventure Fintech design' },
   ...THEMES.map((theme) => ({ key: theme.key as string, name: theme.name, note: theme.note })),
 ]
 
@@ -1656,8 +1657,11 @@ export default function AdminDashboard() {
                 </div>
               )}
               <div className="dg-sub" style={{ marginTop: 14 }}>
-                Theme previews: <code>/prototype/homepage?variant=&lt;theme&gt;</code>. Publishing takes effect on the
-                next page load.
+                Theme previews: <code>/prototype/homepage?variant=&lt;theme&gt;</code>. Latest preview:{' '}
+                <a href="/homepages/latest.htm" target="_blank" rel="noopener noreferrer">
+                  /homepages/latest.htm
+                </a>
+                . Publishing takes effect on the next page load.
               </div>
             </div>
           )}

@@ -21,7 +21,7 @@ async function getHomepageVariant(): Promise<string> {
     })
     if (!res.ok) return 'main'
     const value = await res.json()
-    return value === 'main' || THEMES.some((theme) => theme.key === value) ? value : 'main'
+    return value === 'main' || value === 'latest' || THEMES.some((theme) => theme.key === value) ? value : 'main'
   } catch {
     return 'main'
   }
@@ -29,6 +29,10 @@ async function getHomepageVariant(): Promise<string> {
 
 export default async function Home() {
   const variant = await getHomepageVariant()
+
+  if (variant === 'latest') {
+    return <iframe src="/homepages/latest.htm" title="Innoventure Fintech homepage" style={{ display: 'block', width: '100%', height: '100vh', border: 0 }} />
+  }
 
   if (variant !== 'main') {
     return (
